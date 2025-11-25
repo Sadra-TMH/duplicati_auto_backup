@@ -1,0 +1,25 @@
+# Environment files
+.env
+
+# Duplicati configuration directory (contains sensitive data)
+duplicati_config/
+
+# Docker volumes
+volumes/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
