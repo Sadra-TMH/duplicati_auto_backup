@@ -1,0 +1,26 @@
+services:
+  duplicati:
+    image: lscr.io/linuxserver/duplicati:latest
+    container_name: duplicati
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ:-Asia/Tehran}
+      - SETTINGS_ENCRYPTION_KEY=${SETTINGS_ENCRYPTION_KEY}
+      - CLI_ARGS=--webservice-password=${WEBSERVICE_PASSWORD}
+    volumes:
+      - ./duplicati_config:/config
+      - ${SOURCE_DATA_PATH}:${CONTAINER_DATA_PATH}:ro
+    ports:
+      - "8200:8200"
+    restart: unless-stopped
+
+    # Only used by Docker Swarm; ignored by normal docker-compose
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 1G
